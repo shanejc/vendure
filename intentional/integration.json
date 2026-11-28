@@ -1,0 +1,33 @@
+{
+  "generatedPath": "packages/core/src/intentional/domain.ts",
+  "regions": [
+    {
+      "dependencies": [],
+      "description": "Reserved generated state-type companion; no new type members.",
+      "originalHash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "path": "packages/core/src/intentional/domain.state-types.d.ts",
+      "regions": [],
+      "stateTypes": []
+    },
+    {
+      "description": "Reconstruct the shared handler inline from pinned source fragments and generated policies; leave surrounding source in place.",
+      "originalHash": "d6ad9310ff0c8bbfd0d2458ce6d6b0d91d9d8d60d7938a508e55888d6e71f3ef",
+      "path": "packages/core/src/config/order/default-order-process.ts",
+      "regions": [
+        "binding_graph_8f054d6116ba",
+        "DefaultOrder"
+      ]
+    },
+    {
+      "description": "Replace selected modeled regions; preserve the public interface and surrounding source.",
+      "originalHash": "fe2e93914dddc3c39c6ffff97de099926b744b73f25cc3a2ecc3a43399572158",
+      "path": "packages/core/src/service/helpers/utils/order-utils.ts",
+      "regions": [
+        "binding_source_7329167ead1d",
+        "binding_source_43272d162c71"
+      ]
+    }
+  ],
+  "sourceCommit": "f97b18759178bd22cbd88062edcff6c308652342",
+  "version": 1
+}

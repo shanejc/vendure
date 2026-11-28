@@ -28,10 +28,19 @@
   ],
   "compiler": "0.5.2",
   "compilerSelection": "0.5.2",
-  "generation": null,
+  "generation": {
+    "generatedPath": "packages/core/src/intentional/domain.ts",
+    "programHash": "a8ad6e1e8d348e96875099d81a2dbd9d61b1af11d1d70b0265358b4747cce1c8",
+    "revision": 2,
+    "stale": false,
+    "version": 1
+  },
   "identityFormatVersion": 1,
-  "integration": null,
-  "revision": 1,
+  "integration": {
+    "generatedPath": "packages/core/src/intentional/domain.ts",
+    "version": 1
+  },
+  "revision": 2,
   "scenarioFormatVersion": 1,
   "scenarioHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "sourceCommit": "f97b18759178bd22cbd88062edcff6c308652342",
