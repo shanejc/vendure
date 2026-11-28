@@ -1,0 +1,44 @@
+{
+  "candidateFilesHash": "5faf99631036e6a15e20c5ac265c9b2cf01bb387e496227e5ae80779b2c1ef4b",
+  "compiler": "0.5.2",
+  "fileHashAlgorithm": "sha256-utf8",
+  "files": {
+    "packages/core/src/config/order/default-order-process.ts": "0bd49d36753cfb73f3e01472cdcbc85b4a7363af11e20802349d6465e34c2804",
+    "packages/core/src/intentional/domain.state-types.d.ts": "53d003190b4feb32b74fe8af86537c42107d9ba1e9fabe401af71d2e70fa6d87",
+    "packages/core/src/intentional/domain.ts": "536055fefcf49b259b2d36d32318472550adc6f6fb8eb066e3ccf55b9f26eebe",
+    "packages/core/src/service/helpers/utils/order-utils.ts": "5fce0a3987ed238f7d047e6edacea5a702750964bd57fd98b88908e4f8bafdea"
+  },
+  "generatedPath": "packages/core/src/intentional/domain.ts",
+  "programHash": "a8ad6e1e8d348e96875099d81a2dbd9d61b1af11d1d70b0265358b4747cce1c8",
+  "regions": [
+    {
+      "dependencies": [],
+      "description": "Reserved generated state-type companion; no new type members.",
+      "originalHash": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "path": "packages/core/src/intentional/domain.state-types.d.ts",
+      "regions": [],
+      "stateTypes": []
+    },
+    {
+      "description": "Reconstruct the shared handler inline from pinned source fragments and generated policies; leave surrounding source in place.",
+      "originalHash": "d6ad9310ff0c8bbfd0d2458ce6d6b0d91d9d8d60d7938a508e55888d6e71f3ef",
+      "path": "packages/core/src/config/order/default-order-process.ts",
+      "regions": [
+        "binding_graph_8f054d6116ba",
+        "DefaultOrder"
+      ]
+    },
+    {
+      "description": "Replace selected modeled regions; preserve the public interface and surrounding source.",
+      "originalHash": "fe2e93914dddc3c39c6ffff97de099926b744b73f25cc3a2ecc3a43399572158",
+      "path": "packages/core/src/service/helpers/utils/order-utils.ts",
+      "regions": [
+        "binding_source_7329167ead1d",
+        "binding_source_43272d162c71"
+      ]
+    }
+  ],
+  "revision": 2,
+  "sourceCommit": "f97b18759178bd22cbd88062edcff6c308652342",
+  "version": 1
+}

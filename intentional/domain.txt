@@ -1,0 +1,45 @@
+Default order process — workflow and decisions
+
+lifecycle Order lifecycle using BeforeOrderMove
+  states
+Created, Draft, AddingItems, ArrangingPayment, PaymentAuthorized, PaymentSettled, PartiallyShipped, Shipped, PartiallyDelivered, Delivered, Modifying, ArrangingAdditionalPayment, Cancelled
+  routes
+Created → AddingItems, Draft
+Draft → Cancelled, ArrangingPayment
+AddingItems → ArrangingPayment, Cancelled
+ArrangingPayment → PaymentAuthorized, PaymentSettled, AddingItems, Cancelled
+PaymentAuthorized → PaymentSettled, Cancelled, Modifying, ArrangingAdditionalPayment
+PaymentSettled → PartiallyDelivered, Delivered, PartiallyShipped, Shipped, Cancelled, Modifying, ArrangingAdditionalPayment
+PartiallyShipped → Shipped, PartiallyDelivered, Cancelled, Modifying
+Shipped → PartiallyDelivered, Delivered, Cancelled, Modifying
+PartiallyDelivered → Delivered, Cancelled, Modifying
+Delivered → Cancelled
+Modifying → PaymentAuthorized, PaymentSettled, PartiallyShipped, Shipped, PartiallyDelivered, ArrangingAdditionalPayment
+ArrangingAdditionalPayment → PaymentAuthorized, PaymentSettled, PartiallyShipped, Shipped, PartiallyDelivered, Cancelled
+Cancelled → none
+
+before move BeforeOrderMove
+  inputs from: OrderState, to: OrderState, options: OrderProcessOptions, order: Order
+  steps
+PrepareOrderMove
+check Confirm payment coverage (toState: to)
+CheckCancellationAndFulfillment
+
+Sum over order payments selected by funds using p.state: payment amount less absolute sum of refund totals with refund state in [Settled]
+
+Net payment coverage for order using funds is at least the order total with tax
+
+exclude payment states ([Error, Declined, Cancelled])
+
+Order has a payment with payment state in [Authorized]
+
+include payment states ([Authorized, Settled])
+
+include payment states ([Settled])
+
+When payment coverage checking is enabled (on unless explicitly false)
+  when destination is PaymentAuthorized require payable total covered using Funds counted for authorization coverage with prior check an authorized payment is present otherwise refuse with MissingAuthorizedPayments
+  when destination is PaymentSettled require payable total covered using Funds counted for settlement coverage otherwise refuse with MissingSettledPayments
+  continue to the next handler step
+Otherwise
+  continue to the next handler step
