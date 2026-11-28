@@ -1,0 +1,2557 @@
+{
+  "constructs": [
+    {
+      "authoring": {
+        "category": "PaymentRequirement",
+        "contextBindings": {},
+        "slots": {
+          "existing": "PaymentRequirement",
+          "prior": "PaymentTest"
+        },
+        "version": 1
+      },
+      "context": [
+        "order"
+      ],
+      "description": "Retain the existing requirement. Evaluate the new prior check once, then evaluate the retained requirement even when the prior result is false. If the retained requirement is unmet, do not reread the stored prior result.",
+      "id": "construct_AddPriorPaymentCheck",
+      "layout": {
+        "slots": {
+          "existing": "retain",
+          "prior": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "construct_AddPriorPaymentCheck_lowering_1",
+            "name": "prior",
+            "op": "slot"
+          },
+          {
+            "args": [
+              {
+                "id": "construct_AddPriorPaymentCheck_lowering_3",
+                "name": "existing",
+                "op": "slot"
+              },
+              {
+                "args": [
+                  {
+                    "id": "construct_AddPriorPaymentCheck_lowering_5",
+                    "op": "get",
+                    "path": "priorPassed"
+                  }
+                ],
+                "id": "construct_AddPriorPaymentCheck_lowering_4",
+                "op": "not"
+              }
+            ],
+            "id": "construct_AddPriorPaymentCheck_lowering_2",
+            "op": "or"
+          }
+        ],
+        "id": "construct_AddPriorPaymentCheck_lowering_0",
+        "name": "priorPassed",
+        "op": "let"
+      },
+      "name": "AddPriorPaymentCheck",
+      "slots": [
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Keep the requirement already at this position.",
+          "editor": "definition",
+          "id": "construct_AddPriorPaymentCheck_slot_existing",
+          "label": "Existing requirement",
+          "name": "existing"
+        },
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Select a payment test to run before the retained requirement.",
+          "editor": "definition",
+          "id": "construct_AddPriorPaymentCheck_slot_prior",
+          "label": "Prior check",
+          "name": "prior"
+        }
+      ],
+      "syntax": "{existing} with prior check {prior}",
+      "title": "Add a prior payment check"
+    },
+    {
+      "context": [
+        "funds",
+        "order"
+      ],
+      "description": "Accumulate selected payments from zero in list order. For each payment, subtract the absolute value of the sum of matching refunds, without clamping. Missing refunds count as empty. The original entry uses DefaultFunds when no filter is supplied; an explicit empty list is not the default.",
+      "id": "dsl_0e92c9d68b86b72463f19ffe",
+      "layout": {
+        "slots": {
+          "paymentState": "inline",
+          "refundStates": "members"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "totalCoveredByPayments_body_0_1_1_0_0",
+                    "op": "get",
+                    "origin": {
+                      "end": 179,
+                      "modelHash": "37badddb6d924b97a7a6b0b5850f5681f9cecd48c5ff180fb60c824032a317a4",
+                      "precision": "syntax",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 174
+                    },
+                    "path": "order"
+                  },
+                  {
+                    "id": "totalCoveredByPayments_body_0_1_1_0_1",
+                    "op": "literal",
+                    "origin": {
+                      "end": 188,
+                      "modelHash": "682d7c03b576c53e5e5f12c71947f87c8ded2d45a92da2dcd547f3448fa09c78",
+                      "precision": "lowering",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 174
+                    },
+                    "value": "payments"
+                  }
+                ],
+                "id": "totalCoveredByPayments_body_0_1_1_0",
+                "op": "at",
+                "origin": {
+                  "end": 188,
+                  "modelHash": "9946f4dd431c63933037d64e687b714f63eccf337a9a2f404d0a1ccd265491db",
+                  "precision": "syntax",
+                  "sourceId": "source_7329167ead1d",
+                  "start": 174
+                }
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "normalized_826c4d2e56120b65df897e1727c",
+                        "op": "get",
+                        "path": "funds.mode"
+                      },
+                      {
+                        "id": "normalized_680810df34bb99b491f9cb3729b",
+                        "op": "literal",
+                        "value": "include"
+                      }
+                    ],
+                    "id": "normalized_d2f8e126f5a3a2e998b11129a2e",
+                    "op": "eq"
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "totalCoveredByPayments_body_0_1_1_1_0",
+                        "op": "get",
+                        "origin": {
+                          "end": 206,
+                          "modelHash": "e15e391feba9bb9652a84392f1d287af8204c5d760e82f552ea796ca6ad639b3",
+                          "precision": "syntax",
+                          "sourceId": "source_7329167ead1d",
+                          "start": 201
+                        },
+                        "path": "funds.values"
+                      },
+                      {
+                        "id": "dsl_0e92c9d68b86b72463f19ffe_hole_paymentState_1",
+                        "name": "paymentState",
+                        "op": "slot",
+                        "origin": {
+                          "end": 223,
+                          "modelHash": "76639bca376cc0f9ccd4c0357e755ad890ba9cf5341cbbda1d3247fec0bbf4b5",
+                          "precision": "syntax",
+                          "sourceId": "source_7329167ead1d",
+                          "start": 216
+                        }
+                      }
+                    ],
+                    "id": "totalCoveredByPayments_body_0_1_1_1",
+                    "op": "includes",
+                    "origin": {
+                      "end": 224,
+                      "modelHash": "93a81a3ae142aa24b7108600b65f5571514953f7363ed0b9959e284376af3ca6",
+                      "precision": "syntax",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 201
+                    }
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "normalized_4be7f5edc673cd6af213b92a719",
+                        "op": "get",
+                        "path": "funds.values"
+                      },
+                      {
+                        "args": [
+                          {
+                            "id": "dsl_0e92c9d68b86b72463f19ffe_hole_paymentState_2",
+                            "name": "paymentState",
+                            "op": "slot",
+                            "origin": {
+                              "end": 345,
+                              "modelHash": "76639bca376cc0f9ccd4c0357e755ad890ba9cf5341cbbda1d3247fec0bbf4b5",
+                              "precision": "syntax",
+                              "sourceId": "source_7329167ead1d",
+                              "start": 338
+                            }
+                          },
+                          {
+                            "id": "normalized_e5cd3f32663d48d39fa9825115c",
+                            "op": "get",
+                            "path": "__selected_d879c2b695c370"
+                          }
+                        ],
+                        "id": "normalized_b97a6c33e0bc82a0fc5b551705e",
+                        "op": "ne"
+                      }
+                    ],
+                    "id": "totalCoveredByPayments_body_0_2_1",
+                    "name": "__selected_d879c2b695c370",
+                    "op": "every",
+                    "origin": {
+                      "end": 410,
+                      "modelHash": "68e44b8d7a72868b0206a4577871029d11a571f8263555d54e42a0086d2e8f81",
+                      "precision": "syntax",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 338
+                    }
+                  }
+                ],
+                "id": "normalized_cf18f047f843c820545ae944514",
+                "op": "if"
+              }
+            ],
+            "diagnostic": "order.payments.filter",
+            "id": "totalCoveredByPayments_body_0",
+            "name": "p",
+            "op": "filter",
+            "origin": {
+              "end": 423,
+              "modelHash": "a633367ba6a007d222ace76c7249c7a35153c713abd088eaa4fcd9e1ab03e32d",
+              "precision": "syntax",
+              "sourceId": "source_7329167ead1d",
+              "start": 123
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "totalCoveredByPayments_body_1_0",
+                "op": "literal",
+                "origin": {
+                  "end": 442,
+                  "modelHash": "a5115ed9a9e0242fa7869a41d7111f745bdbda0fa6335b5aa625181a963d2029",
+                  "precision": "syntax",
+                  "sourceId": "source_7329167ead1d",
+                  "start": 441
+                },
+                "value": 0
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "totalCoveredByPayments_body_1_1_0_0",
+                        "op": "get",
+                        "origin": {
+                          "end": 478,
+                          "modelHash": "91ec73f596c0a14be77ac2d8550ccd0085260ba8298000bd798034ecfec17d65",
+                          "precision": "syntax",
+                          "sourceId": "source_7329167ead1d",
+                          "start": 470
+                        },
+                        "path": "payments"
+                      },
+                      {
+                        "id": "totalCoveredByPayments_body_1_1_0_1",
+                        "op": "get",
+                        "origin": {
+                          "end": 738,
+                          "modelHash": "fe009d1b072b596d79117fe605144dd617ffc63d874e12225d7d3b79548742b1",
+                          "precision": "lowering",
+                          "sourceId": "source_7329167ead1d",
+                          "start": 448
+                        },
+                        "path": "total"
+                      },
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "args": [
+                                      {
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_0_0_0_0",
+                                        "op": "get",
+                                        "origin": {
+                                          "end": 520,
+                                          "modelHash": "bc0980c0fae60ecb7e1c354e7b037a51fa6ec5947ff0a6e6414adf91302b55f0",
+                                          "precision": "syntax",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 513
+                                        },
+                                        "path": "payment"
+                                      },
+                                      {
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_0_0_0_1",
+                                        "op": "literal",
+                                        "origin": {
+                                          "end": 528,
+                                          "modelHash": "e2f1a6ccbbc68f07979bb401936a29b304b6bf753ceb1baf60afd3956b8dafca",
+                                          "precision": "lowering",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 513
+                                        },
+                                        "value": "refunds"
+                                      }
+                                    ],
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_0_0_0",
+                                    "op": "at",
+                                    "origin": {
+                                      "end": 528,
+                                      "modelHash": "99d6f1b51d28135ea1eaaa80e5ba068cbbfe4bf95ae6b5f10539d7e8fbc2290d",
+                                      "precision": "syntax",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 513
+                                    }
+                                  },
+                                  {
+                                    "args": [
+                                      {
+                                        "args": [
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_0_0",
+                                                "op": "get",
+                                                "origin": {
+                                                  "end": 574,
+                                                  "modelHash": "5ac8b35a954862187391749433249ca585ef4c8980232bf3aa41a97035c18ce5",
+                                                  "precision": "lowering",
+                                                  "sourceId": "source_7329167ead1d",
+                                                  "start": 513
+                                                },
+                                                "path": "__optional_0"
+                                              },
+                                              {
+                                                "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_0_1",
+                                                "op": "literal",
+                                                "origin": {
+                                                  "end": 574,
+                                                  "modelHash": "8f1321b550c143296c4f25b19fad8e9c326bd59e271f80c09a5784ec83ebd61c",
+                                                  "precision": "lowering",
+                                                  "sourceId": "source_7329167ead1d",
+                                                  "start": 513
+                                                },
+                                                "value": null
+                                              }
+                                            ],
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_0",
+                                            "op": "eq",
+                                            "origin": {
+                                              "end": 574,
+                                              "modelHash": "f13938d7793d861111d50b90d60d9017bff74ba12302f7520555dfd89fedf0c2",
+                                              "precision": "lowering",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 513
+                                            }
+                                          },
+                                          {
+                                            "args": [
+                                              {
+                                                "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_1_0",
+                                                "op": "get",
+                                                "origin": {
+                                                  "end": 574,
+                                                  "modelHash": "5ac8b35a954862187391749433249ca585ef4c8980232bf3aa41a97035c18ce5",
+                                                  "precision": "lowering",
+                                                  "sourceId": "source_7329167ead1d",
+                                                  "start": 513
+                                                },
+                                                "path": "__optional_0"
+                                              },
+                                              {
+                                                "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_1_1",
+                                                "op": "literal",
+                                                "origin": {
+                                                  "end": 574,
+                                                  "modelHash": "f234312e71fc93f419a2e918a6af53cd85ecaa03eb5c8a0b523855451ab97982",
+                                                  "precision": "lowering",
+                                                  "sourceId": "source_7329167ead1d",
+                                                  "start": 513
+                                                }
+                                              }
+                                            ],
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0_1",
+                                            "op": "eq",
+                                            "origin": {
+                                              "end": 574,
+                                              "modelHash": "a973cdf8abe599b4db575336369bdcc3cb5f20976c91c7807829bca4b902d172",
+                                              "precision": "lowering",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 513
+                                            }
+                                          }
+                                        ],
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_0",
+                                        "op": "or",
+                                        "origin": {
+                                          "end": 574,
+                                          "modelHash": "be5103fe3aa994ceb4dc0ae9b0b2bf34feffb4cc85a237f40cddc91f868048aa",
+                                          "precision": "lowering",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 513
+                                        }
+                                      },
+                                      {
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_1",
+                                        "op": "literal",
+                                        "origin": {
+                                          "end": 574,
+                                          "modelHash": "f234312e71fc93f419a2e918a6af53cd85ecaa03eb5c8a0b523855451ab97982",
+                                          "precision": "lowering",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 513
+                                        }
+                                      },
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_2_0",
+                                            "op": "get",
+                                            "origin": {
+                                              "end": 574,
+                                              "modelHash": "5ac8b35a954862187391749433249ca585ef4c8980232bf3aa41a97035c18ce5",
+                                              "precision": "lowering",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 513
+                                            },
+                                            "path": "__optional_0"
+                                          },
+                                          {
+                                            "id": "dsl_0e92c9d68b86b72463f19ffe_hole_refundStates_3",
+                                            "name": "refundStates",
+                                            "op": "slot",
+                                            "origin": {
+                                              "end": 573,
+                                              "modelHash": "ed63cc5526525e5b5529c910f139a364581edd29a61ab13361483a452f4ab2dd",
+                                              "precision": "syntax",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 547
+                                            }
+                                          }
+                                        ],
+                                        "diagnostic": "payment.refunds?.filter",
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1_2",
+                                        "name": "refund",
+                                        "op": "filter",
+                                        "origin": {
+                                          "end": 574,
+                                          "modelHash": "db6056041bf3e4812df697573ab6b4330c40a26373882b7f8fa695a105068f17",
+                                          "precision": "lowering",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 513
+                                        }
+                                      }
+                                    ],
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_0_0_1",
+                                    "op": "if",
+                                    "origin": {
+                                      "end": 574,
+                                      "modelHash": "43879e35ea4723e730db79e009f8d2962d2308aa6ba6578fbedcd3565d1799ce",
+                                      "precision": "lowering",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 513
+                                    }
+                                  }
+                                ],
+                                "id": "totalCoveredByPayments_body_1_1_0_2_0_0",
+                                "name": "__optional_0",
+                                "op": "let",
+                                "origin": {
+                                  "end": 574,
+                                  "modelHash": "5f0d0342d79ce61dd62367d1b6ba1e2e96fc562419751ab8714e13c3681678ef",
+                                  "precision": "syntax",
+                                  "sourceId": "source_7329167ead1d",
+                                  "start": 513
+                                }
+                              },
+                              {
+                                "args": [],
+                                "id": "totalCoveredByPayments_body_1_1_0_2_0_1",
+                                "op": "array",
+                                "origin": {
+                                  "end": 580,
+                                  "modelHash": "66aaf5e81caf9193483e49a88b3490495d5a6cf40f5509117f74bb40a7072087",
+                                  "precision": "syntax",
+                                  "sourceId": "source_7329167ead1d",
+                                  "start": 578
+                                }
+                              }
+                            ],
+                            "id": "totalCoveredByPayments_body_1_1_0_2_0",
+                            "op": "coalesce",
+                            "origin": {
+                              "end": 580,
+                              "modelHash": "ad30ccbef080e68b3993cdedc62e0e2c1b79343d38f126d48dbf8183e8bfd952",
+                              "precision": "syntax",
+                              "sourceId": "source_7329167ead1d",
+                              "start": 513
+                            }
+                          },
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_1_0_0",
+                                    "op": "get",
+                                    "origin": {
+                                      "end": 639,
+                                      "modelHash": "3d95659f3fd0b74e26043f4257ebf7853e1488ff6c113c5b4e1f223df11676e0",
+                                      "precision": "syntax",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 625
+                                    },
+                                    "path": "settledRefunds"
+                                  },
+                                  {
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_1_0_1",
+                                    "op": "literal",
+                                    "origin": {
+                                      "end": 648,
+                                      "modelHash": "cd9f7ec9fd94e3e9ad31968146b9b17d4207f0f9db34f4b25553443b250b28ca",
+                                      "precision": "syntax",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 641
+                                    },
+                                    "value": "total"
+                                  }
+                                ],
+                                "id": "totalCoveredByPayments_body_1_1_0_2_1_0",
+                                "name": "operation_c3e562fb80_summate",
+                                "op": "call",
+                                "origin": {
+                                  "end": 649,
+                                  "modelHash": "ad2865bdd0ff6c777b9e2547eaf9d20aed9382e90092d3e3af4c685368f740bf",
+                                  "precision": "syntax",
+                                  "sourceId": "source_7329167ead1d",
+                                  "start": 617
+                                }
+                              },
+                              {
+                                "args": [
+                                  {
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_1_1_0",
+                                    "op": "get",
+                                    "origin": {
+                                      "end": 650,
+                                      "modelHash": "fe009d1b072b596d79117fe605144dd617ffc63d874e12225d7d3b79548742b1",
+                                      "precision": "lowering",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 590
+                                    },
+                                    "path": "total"
+                                  },
+                                  {
+                                    "args": [
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1_0_0",
+                                            "op": "get",
+                                            "origin": {
+                                              "end": 675,
+                                              "modelHash": "bc0980c0fae60ecb7e1c354e7b037a51fa6ec5947ff0a6e6414adf91302b55f0",
+                                              "precision": "syntax",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 668
+                                            },
+                                            "path": "payment"
+                                          },
+                                          {
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1_0_1",
+                                            "op": "literal",
+                                            "origin": {
+                                              "end": 682,
+                                              "modelHash": "f0a8519667d37f6707f2c6c724482033866d99ab5d0d85d7b8ea547a441b9199",
+                                              "precision": "lowering",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 668
+                                            },
+                                            "value": "amount"
+                                          }
+                                        ],
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1_0",
+                                        "op": "at",
+                                        "origin": {
+                                          "end": 682,
+                                          "modelHash": "7501a8180fa65ee8895d02221231686eb119305f4226120be66f44dac468e0ab",
+                                          "precision": "syntax",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 668
+                                        }
+                                      },
+                                      {
+                                        "args": [
+                                          {
+                                            "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1_1_0",
+                                            "op": "get",
+                                            "origin": {
+                                              "end": 712,
+                                              "modelHash": "cffeb8a32261f939f56da1ae8ef98863ee127407f095177ad95830f21bdf6475",
+                                              "precision": "syntax",
+                                              "sourceId": "source_7329167ead1d",
+                                              "start": 694
+                                            },
+                                            "path": "settledRefundTotal"
+                                          }
+                                        ],
+                                        "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1_1",
+                                        "op": "abs",
+                                        "origin": {
+                                          "end": 713,
+                                          "modelHash": "39ba1f2e1998b7797aa84f42e2393597cc478db22e9199605eb38206f4ac78bd",
+                                          "precision": "syntax",
+                                          "sourceId": "source_7329167ead1d",
+                                          "start": 685
+                                        }
+                                      }
+                                    ],
+                                    "id": "totalCoveredByPayments_body_1_1_0_2_1_1_1",
+                                    "op": "sub",
+                                    "origin": {
+                                      "end": 713,
+                                      "modelHash": "5b9b6df979f2bd1a3c87534d0e6c2aef27681d488c92515e034dc9271d63a317",
+                                      "precision": "syntax",
+                                      "sourceId": "source_7329167ead1d",
+                                      "start": 668
+                                    }
+                                  }
+                                ],
+                                "id": "totalCoveredByPayments_body_1_1_0_2_1_1",
+                                "op": "add",
+                                "origin": {
+                                  "end": 650,
+                                  "modelHash": "412a62f60f0cf4cbc192a851641b2ee98d43525b738288ef855079eb694f1055",
+                                  "precision": "lowering",
+                                  "sourceId": "source_7329167ead1d",
+                                  "start": 590
+                                }
+                              }
+                            ],
+                            "id": "totalCoveredByPayments_body_1_1_0_2_1",
+                            "name": "settledRefundTotal",
+                            "op": "let",
+                            "origin": {
+                              "end": 650,
+                              "modelHash": "183514e612f88f9deeaa63bd15ed066e056b10e4a4cc04302d1309a2a5c8dc6b",
+                              "precision": "lowering",
+                              "sourceId": "source_7329167ead1d",
+                              "start": 590
+                            }
+                          }
+                        ],
+                        "id": "totalCoveredByPayments_body_1_1_0_2",
+                        "name": "settledRefunds",
+                        "op": "let",
+                        "origin": {
+                          "end": 650,
+                          "modelHash": "1a85d990a90271e8612bcb35749ed10500cb0d983b29862095dd9d7c7f63ee92",
+                          "precision": "lowering",
+                          "sourceId": "source_7329167ead1d",
+                          "start": 490
+                        }
+                      }
+                    ],
+                    "diagnostic": "payments",
+                    "id": "totalCoveredByPayments_body_1_1_0",
+                    "mode": "iterate",
+                    "name": "payment",
+                    "op": "fold",
+                    "origin": {
+                      "end": 738,
+                      "modelHash": "8def1519317e83be7f8017b72940340572a3e30b58256202791b355507b1d795",
+                      "precision": "lowering",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 448
+                    },
+                    "path": "total"
+                  },
+                  {
+                    "id": "totalCoveredByPayments_body_1_1_1",
+                    "op": "get",
+                    "origin": {
+                      "end": 737,
+                      "modelHash": "fe009d1b072b596d79117fe605144dd617ffc63d874e12225d7d3b79548742b1",
+                      "precision": "syntax",
+                      "sourceId": "source_7329167ead1d",
+                      "start": 732
+                    },
+                    "path": "total"
+                  }
+                ],
+                "id": "totalCoveredByPayments_body_1_1",
+                "name": "total",
+                "op": "let",
+                "origin": {
+                  "end": 738,
+                  "modelHash": "f6f48f4353f8570595262d5ec02da5ec68c2ace3d568950bb5a554fd48229706",
+                  "precision": "lowering",
+                  "sourceId": "source_7329167ead1d",
+                  "start": 448
+                }
+              }
+            ],
+            "id": "totalCoveredByPayments_body_1",
+            "name": "total",
+            "op": "let",
+            "origin": {
+              "end": 738,
+              "modelHash": "2dbe79646ace7c2a257d346ac68fa67235fab8fc0c59f45bc6818fba90e10490",
+              "precision": "lowering",
+              "sourceId": "source_7329167ead1d",
+              "start": 429
+            }
+          }
+        ],
+        "id": "dsl_0e92c9d68b86b72463f19ffe_lowering",
+        "name": "payments",
+        "op": "let",
+        "origin": {
+          "end": 738,
+          "modelHash": "8fdbccccaca2686ca6598fc7cb98c2547c224e14198861b05e8825bdbabc2b57",
+          "precision": "lowering",
+          "sourceId": "source_7329167ead1d",
+          "start": 106
+        }
+      },
+      "name": "NetPaymentCoverage",
+      "slots": [
+        {
+          "context": [
+            "funds",
+            "order",
+            "p"
+          ],
+          "description": "The same payment state is tested in both include and exclude modes.",
+          "editor": "read-only",
+          "enumType": "PaymentState",
+          "id": "dsl_0e92c9d68b86b72463f19ffe_slot_paymentState",
+          "label": "Payment-state field",
+          "name": "paymentState"
+        },
+        {
+          "context": [
+            "funds",
+            "order",
+            "refund"
+          ],
+          "description": "Only refunds in these states contribute to the amount deducted.",
+          "editor": "selection",
+          "enumType": "RefundState",
+          "id": "dsl_0e92c9d68b86b72463f19ffe_slot_refundStates",
+          "label": "Refund states counted",
+          "name": "refundStates",
+          "projection": {
+            "distinct": true,
+            "kind": "selection-values",
+            "maxItems": 64,
+            "minItems": 0,
+            "mode": "include",
+            "read": "selection.value",
+            "scalarType": "string",
+            "version": 1,
+            "write": "set_expression"
+          }
+        }
+      ],
+      "syntax": "Sum over order payments selected by funds using {paymentState}: payment amount less absolute sum of refund totals with refund state in {refundStates}",
+      "title": "Net payment coverage"
+    },
+    {
+      "context": [
+        "funds",
+        "order"
+      ],
+      "description": "Calculate net payment coverage using the supplied selection, then compare it with the order total including tax. Equality passes.",
+      "id": "dsl_d18609ca07d050d3fdb053c4",
+      "layout": {
+        "slots": {
+          "funds": "inline",
+          "order": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "id": "dsl_d18609ca07d050d3fdb053c4_hole_order_1",
+                "name": "order",
+                "op": "slot",
+                "origin": {
+                  "end": 153,
+                  "modelHash": "37badddb6d924b97a7a6b0b5850f5681f9cecd48c5ff180fb60c824032a317a4",
+                  "precision": "syntax",
+                  "sourceId": "source_43272d162c71",
+                  "start": 148
+                }
+              },
+              {
+                "args": [
+                  {
+                    "id": "dsl_d18609ca07d050d3fdb053c4_hole_funds_2",
+                    "name": "funds",
+                    "op": "slot",
+                    "origin": {
+                      "end": 160,
+                      "modelHash": "e15e391feba9bb9652a84392f1d287af8204c5d760e82f552ea796ca6ad639b3",
+                      "precision": "syntax",
+                      "sourceId": "source_43272d162c71",
+                      "start": 155
+                    }
+                  },
+                  {
+                    "args": [
+                      {
+                        "id": "frame_af9ec5b8c19a42cd01731fa901f8",
+                        "op": "get",
+                        "path": "__input_f19b87fd34890f3a37"
+                      },
+                      {
+                        "id": "frame_950c15241e1a17fe8392cc2bc435",
+                        "op": "get",
+                        "path": "__input_893d0bc52acbb0f774"
+                      }
+                    ],
+                    "id": "frame_d92d26818d806d0de98a95f42a9b",
+                    "name": "totalCoveredByPayments",
+                    "op": "domainCall"
+                  }
+                ],
+                "id": "frame_77b3565f876f187bcf2ff5732d7f",
+                "name": "__input_893d0bc52acbb0f774",
+                "op": "let"
+              }
+            ],
+            "id": "orderTotalIsCovered_body_0",
+            "name": "__input_f19b87fd34890f3a37",
+            "op": "let",
+            "origin": {
+              "end": 161,
+              "modelHash": "245435d7f9f898a2ed4b1db77fc5f9437436ca9f1cf8b5de96cd119ebc43c374",
+              "precision": "syntax",
+              "sourceId": "source_43272d162c71",
+              "start": 125
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "orderTotalIsCovered_body_1_0",
+                "op": "get",
+                "origin": {
+                  "end": 187,
+                  "modelHash": "2b927318956826f63ab19c97f6c00fad377550034ca60fd47ef75c1a49218bd1",
+                  "precision": "syntax",
+                  "sourceId": "source_43272d162c71",
+                  "start": 174
+                },
+                "path": "paymentsTotal"
+              },
+              {
+                "args": [
+                  {
+                    "id": "orderTotalIsCovered_body_1_1_0",
+                    "op": "get",
+                    "origin": {
+                      "end": 196,
+                      "modelHash": "37badddb6d924b97a7a6b0b5850f5681f9cecd48c5ff180fb60c824032a317a4",
+                      "precision": "syntax",
+                      "sourceId": "source_43272d162c71",
+                      "start": 191
+                    },
+                    "path": "order"
+                  },
+                  {
+                    "id": "orderTotalIsCovered_body_1_1_1",
+                    "op": "literal",
+                    "origin": {
+                      "end": 209,
+                      "modelHash": "347767caa3d67e1bd462a5675812915309fe16f620563edbd10dbc2ae8dc79e4",
+                      "precision": "lowering",
+                      "sourceId": "source_43272d162c71",
+                      "start": 191
+                    },
+                    "value": "totalWithTax"
+                  }
+                ],
+                "id": "orderTotalIsCovered_body_1_1",
+                "op": "at",
+                "origin": {
+                  "end": 209,
+                  "modelHash": "4049394e0331f118c15a58293dc408b8142124a79719148fc079aa91cd6ea9ca",
+                  "precision": "syntax",
+                  "sourceId": "source_43272d162c71",
+                  "start": 191
+                }
+              }
+            ],
+            "id": "orderTotalIsCovered_body_1",
+            "op": "ge",
+            "origin": {
+              "end": 209,
+              "modelHash": "85f56cf28969c10b9e99e69d374b234a41d918d2f407714c39b99ebba3a76591",
+              "precision": "syntax",
+              "sourceId": "source_43272d162c71",
+              "start": 174
+            }
+          }
+        ],
+        "id": "dsl_d18609ca07d050d3fdb053c4_lowering",
+        "name": "paymentsTotal",
+        "op": "let",
+        "origin": {
+          "end": 210,
+          "modelHash": "9ed071a29242aefc0966aaba319db8e534640ba870d77b8a34a40febaf14fb77",
+          "precision": "lowering",
+          "sourceId": "source_43272d162c71",
+          "start": 103
+        }
+      },
+      "name": "PayableTotalCoverage",
+      "slots": [
+        {
+          "context": [
+            "funds",
+            "order"
+          ],
+          "description": "Order passed to the net coverage calculation.",
+          "editor": "read-only",
+          "id": "dsl_d18609ca07d050d3fdb053c4_slot_order",
+          "label": "Order",
+          "name": "order"
+        },
+        {
+          "context": [
+            "funds",
+            "order"
+          ],
+          "description": "Forward the payment selection supplied by the caller.",
+          "editor": "read-only",
+          "id": "dsl_d18609ca07d050d3fdb053c4_slot_funds",
+          "label": "Payment selection",
+          "name": "funds"
+        }
+      ],
+      "syntax": "Net payment coverage for {order} using {funds} is at least the order total with tax",
+      "title": "Payable-total coverage"
+    },
+    {
+      "context": [],
+      "description": "Include counts only listed payment states; exclude counts every state not listed, including extensions. Empty lists are explicit and use the same editor as singleton and longer lists.",
+      "id": "dsl_84c31f7c0d8c13ae5a978eb2",
+      "layout": {
+        "slots": {
+          "mode": "inline",
+          "states": "grouped"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_84c31f7c0d8c13ae5a978eb2_hole_mode_1",
+            "name": "mode",
+            "op": "slot",
+            "origin": {
+              "end": 410,
+              "modelHash": "68e44b8d7a72868b0206a4577871029d11a571f8263555d54e42a0086d2e8f81",
+              "precision": "syntax",
+              "sourceId": "source_7329167ead1d",
+              "start": 338
+            }
+          },
+          {
+            "id": "dsl_84c31f7c0d8c13ae5a978eb2_hole_states_2",
+            "name": "states",
+            "op": "slot"
+          }
+        ],
+        "fields": [
+          "mode",
+          "values"
+        ],
+        "id": "dsl_84c31f7c0d8c13ae5a978eb2_lowering",
+        "op": "record"
+      },
+      "name": "PaymentStateSelection",
+      "slots": [
+        {
+          "choices": [
+            "include",
+            "exclude"
+          ],
+          "context": [],
+          "description": "Include or exclude the listed states.",
+          "editor": "choice",
+          "id": "dsl_84c31f7c0d8c13ae5a978eb2_slot_mode",
+          "label": "Selection mode",
+          "name": "mode"
+        },
+        {
+          "context": [],
+          "description": "Edit all members of this named selection together.",
+          "editor": "list",
+          "enumType": "PaymentState",
+          "id": "dsl_84c31f7c0d8c13ae5a978eb2_slot_states",
+          "label": "Payment states",
+          "listProjection": {
+            "distinct": true,
+            "kind": "enum-list",
+            "maxItems": 64,
+            "minItems": 0,
+            "read": "array.args",
+            "version": 1,
+            "write": "set_expression"
+          },
+          "name": "states"
+        }
+      ],
+      "syntax": "{mode} payment states {states}",
+      "title": "Payment-state selection"
+    },
+    {
+      "context": [
+        "order"
+      ],
+      "description": "Look for the first payment matching the state selection. Its presence counts regardless of amount or refunds.",
+      "id": "dsl_33c80401bd7db5139041ec36",
+      "layout": {
+        "slots": {
+          "states": "members"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "id": "guard_efca37b24d2e_enabled_result_1_0_0_0_0_0",
+                        "op": "get",
+                        "origin": {
+                          "end": 162,
+                          "modelHash": "37badddb6d924b97a7a6b0b5850f5681f9cecd48c5ff180fb60c824032a317a4",
+                          "precision": "syntax",
+                          "sourceId": "source_guard_efca37b24d2e",
+                          "start": 157
+                        },
+                        "path": "order"
+                      },
+                      {
+                        "id": "guard_efca37b24d2e_enabled_result_1_0_0_0_0_1",
+                        "op": "literal",
+                        "origin": {
+                          "end": 171,
+                          "modelHash": "682d7c03b576c53e5e5f12c71947f87c8ded2d45a92da2dcd547f3448fa09c78",
+                          "precision": "lowering",
+                          "sourceId": "source_guard_efca37b24d2e",
+                          "start": 157
+                        },
+                        "value": "payments"
+                      }
+                    ],
+                    "id": "guard_efca37b24d2e_enabled_result_1_0_0_0_0",
+                    "op": "at",
+                    "origin": {
+                      "end": 171,
+                      "modelHash": "9946f4dd431c63933037d64e687b714f63eccf337a9a2f404d0a1ccd265491db",
+                      "precision": "syntax",
+                      "sourceId": "source_guard_efca37b24d2e",
+                      "start": 157
+                    }
+                  },
+                  {
+                    "id": "dsl_33c80401bd7db5139041ec36_hole_states_1",
+                    "name": "states",
+                    "op": "slot",
+                    "origin": {
+                      "end": 206,
+                      "modelHash": "0c52d07baa78ee755e926d30403787b6921019f1fb19d79569a3a13e9459116b",
+                      "precision": "syntax",
+                      "sourceId": "source_guard_efca37b24d2e",
+                      "start": 182
+                    }
+                  }
+                ],
+                "diagnostic": "order.payments.find",
+                "id": "guard_efca37b24d2e_enabled_result_1_0_0_0",
+                "name": "p",
+                "op": "find",
+                "origin": {
+                  "end": 207,
+                  "modelHash": "23350f2ad78a76d2f717e8f5a07b22334565dd62a20ef17de3340111a3bd2f8b",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 157
+                }
+              }
+            ],
+            "id": "guard_efca37b24d2e_enabled_result_1_0_0",
+            "op": "not",
+            "origin": {
+              "end": 207,
+              "modelHash": "3f3a553c637a4708f4d6861d0361db43c98975e31fd1160b53c93a800bd1256e",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 156
+            }
+          }
+        ],
+        "id": "dsl_33c80401bd7db5139041ec36_lowering",
+        "op": "not",
+        "origin": {
+          "end": 207,
+          "modelHash": "007ac71d40aac557815e1a679c6dbf4162d87325b8a3d54f7097d9d278c326b0",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 155
+        }
+      },
+      "name": "PaymentPresence",
+      "slots": [
+        {
+          "context": [
+            "order",
+            "p"
+          ],
+          "description": "Payment states that satisfy the presence test.",
+          "editor": "selection",
+          "enumType": "PaymentState",
+          "id": "dsl_33c80401bd7db5139041ec36_slot_states",
+          "label": "States establishing presence",
+          "name": "states",
+          "projection": {
+            "distinct": true,
+            "kind": "selection-values",
+            "maxItems": 64,
+            "minItems": 0,
+            "mode": "include",
+            "read": "selection.value",
+            "scalarType": "string",
+            "version": 1,
+            "write": "set_expression"
+          }
+        }
+      ],
+      "syntax": "Order has a payment with payment state in {states}",
+      "title": "Payment presence"
+    },
+    {
+      "context": [
+        "items",
+        "prop"
+      ],
+      "description": "The shared summate operation adds the indicated field in input order starting at zero. Its source fallback treats a falsy collection as empty. The selector is a field name, not a function.",
+      "id": "dsl_70efd4a9d8c41d4b5cae23ec",
+      "layout": {
+        "slots": {
+          "field": "inline",
+          "items": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "id": "dsl_70efd4a9d8c41d4b5cae23ec_hole_items_1",
+                "name": "items",
+                "op": "slot",
+                "origin": {
+                  "end": 149,
+                  "modelHash": "3dab036122a814e65c43c31d64fd7ca9af877184685f199cd3e226cf8972833a",
+                  "precision": "syntax",
+                  "sourceId": "source_c3e562fb80eb",
+                  "start": 144
+                }
+              },
+              {
+                "args": [],
+                "id": "operation_c3e562fb80_summate_body_0_1",
+                "op": "array",
+                "origin": {
+                  "end": 155,
+                  "modelHash": "66aaf5e81caf9193483e49a88b3490495d5a6cf40f5509117f74bb40a7072087",
+                  "precision": "syntax",
+                  "sourceId": "source_c3e562fb80eb",
+                  "start": 153
+                }
+              }
+            ],
+            "id": "operation_c3e562fb80_summate_body_0",
+            "op": "or",
+            "origin": {
+              "end": 155,
+              "modelHash": "a44e3683e3b70792550bf0c97f3b5ad8f87d4c2f104cde81afc26a6e13db2a9f",
+              "precision": "syntax",
+              "sourceId": "source_c3e562fb80eb",
+              "start": 144
+            }
+          },
+          {
+            "id": "operation_c3e562fb80_summate_body_1",
+            "op": "literal",
+            "origin": {
+              "end": 215,
+              "modelHash": "a5115ed9a9e0242fa7869a41d7111f745bdbda0fa6335b5aa625181a963d2029",
+              "precision": "syntax",
+              "sourceId": "source_c3e562fb80eb",
+              "start": 214
+            },
+            "value": 0
+          },
+          {
+            "args": [
+              {
+                "id": "operation_c3e562fb80_summate_body_2_0",
+                "op": "get",
+                "origin": {
+                  "end": 179,
+                  "modelHash": "8c68f202c520f05aa434000713e374ca4e9ae22620901f9050115048b8f728bd",
+                  "precision": "syntax",
+                  "sourceId": "source_c3e562fb80eb",
+                  "start": 176
+                },
+                "path": "sum"
+              },
+              {
+                "args": [
+                  {
+                    "id": "operation_c3e562fb80_summate_body_2_1_0",
+                    "op": "get",
+                    "origin": {
+                      "end": 184,
+                      "modelHash": "19e2b044e138a32432785197ba45a54702c157aad489b20020bde1e7c6716644",
+                      "precision": "syntax",
+                      "sourceId": "source_c3e562fb80eb",
+                      "start": 183
+                    },
+                    "path": "i"
+                  },
+                  {
+                    "id": "dsl_70efd4a9d8c41d4b5cae23ec_hole_field_2",
+                    "name": "field",
+                    "op": "slot",
+                    "origin": {
+                      "end": 189,
+                      "modelHash": "7b73c865d345549fe7c4a8966f4ab18acec956b0b31855958e682d46661111b9",
+                      "precision": "syntax",
+                      "sourceId": "source_c3e562fb80eb",
+                      "start": 185
+                    }
+                  }
+                ],
+                "id": "operation_c3e562fb80_summate_body_2_1",
+                "op": "at",
+                "origin": {
+                  "end": 190,
+                  "modelHash": "5b05a38e074dd316a0febcac8ce192c014addffa01fda6b23ad369a947371c42",
+                  "precision": "syntax",
+                  "sourceId": "source_c3e562fb80eb",
+                  "start": 183
+                }
+              }
+            ],
+            "id": "operation_c3e562fb80_summate_body_2",
+            "op": "add",
+            "origin": {
+              "end": 212,
+              "modelHash": "39376cc1e4ec0c909cd40c6ac06b5e0f820926e72c9b0f9d1c1c59b716592995",
+              "precision": "syntax",
+              "sourceId": "source_c3e562fb80eb",
+              "start": 176
+            }
+          }
+        ],
+        "diagnostic": "(items || []).reduce",
+        "id": "dsl_70efd4a9d8c41d4b5cae23ec_lowering",
+        "mode": "reduce",
+        "name": "i",
+        "op": "fold",
+        "origin": {
+          "end": 216,
+          "modelHash": "75d71ec8d2b6b60de4a3976c82eef8047f30bc1113747cf9fe542023f3fddc99",
+          "precision": "syntax",
+          "sourceId": "source_c3e562fb80eb",
+          "start": 143
+        },
+        "path": "sum"
+      },
+      "name": "SumNumericField",
+      "slots": [
+        {
+          "context": [
+            "items",
+            "prop"
+          ],
+          "description": "Input collection.",
+          "editor": "read-only",
+          "id": "dsl_70efd4a9d8c41d4b5cae23ec_slot_items",
+          "label": "Items",
+          "name": "items"
+        },
+        {
+          "context": [
+            "items",
+            "prop"
+          ],
+          "description": "Input field selector.",
+          "editor": "read-only",
+          "id": "dsl_70efd4a9d8c41d4b5cae23ec_slot_field",
+          "label": "Numeric field",
+          "name": "field"
+        }
+      ],
+      "syntax": "Sum field {field} over {items}",
+      "title": "Sum a numeric field"
+    },
+    {
+      "context": [
+        "options"
+      ],
+      "description": "Read the host option checkPaymentsCoverTotal. The policy is enabled when the option is omitted or true; only an explicit false disables it. This gate is independent of destination and payment checks; the option remains host-owned.",
+      "id": "dsl_96b1afcebad6e867b23dc7b8",
+      "layout": {
+        "slots": {},
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "id": "guard_efca37b24d2e_enabled_when_0_0",
+                "op": "get",
+                "origin": {
+                  "end": 11,
+                  "modelHash": "95fce5011c393cf1c9298b05e1f6e54072977ffcffbe36ce97f4f7363fd0225b",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 4
+                },
+                "path": "options"
+              },
+              {
+                "id": "guard_efca37b24d2e_enabled_when_0_1",
+                "op": "literal",
+                "origin": {
+                  "end": 35,
+                  "modelHash": "a950c3d5f75fe0da8372c4cd36f5fa48cf016bc12a9aa9e0eaac2903eae9d521",
+                  "precision": "lowering",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 4
+                },
+                "value": "checkPaymentsCoverTotal"
+              }
+            ],
+            "id": "guard_efca37b24d2e_enabled_when_0",
+            "op": "at",
+            "origin": {
+              "end": 35,
+              "modelHash": "bf8d404cd64c893612d9c9963c77dd1f8c1df1a4a7d3036023f490509e2daa34",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 4
+            }
+          },
+          {
+            "id": "guard_efca37b24d2e_enabled_when_1",
+            "op": "literal",
+            "origin": {
+              "end": 45,
+              "modelHash": "88c85fb519f612163c71e03b7c90c4e5a2812454daf5d5279c0fe6924e0e1704",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 40
+            },
+            "value": false
+          }
+        ],
+        "id": "dsl_96b1afcebad6e867b23dc7b8_lowering",
+        "op": "ne",
+        "origin": {
+          "end": 45,
+          "modelHash": "89601fc1a2fbcedacb7937669db48eddb2673720525f41cec7296adcc2c977eb",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 4
+        }
+      },
+      "name": "CoverageEnabled",
+      "slots": [],
+      "syntax": "payment coverage checking is enabled (on unless explicitly false)",
+      "title": "Payment coverage gate"
+    },
+    {
+      "authoring": {
+        "category": "PaymentClause",
+        "contextBindings": {},
+        "continuation": "next",
+        "slots": {
+          "applies": "PaymentApplicability",
+          "next": "PaymentClause",
+          "outcome": "PaymentOutcome",
+          "requirement": "PaymentRequirement"
+        },
+        "version": 1
+      },
+      "context": [
+        "order",
+        "toState"
+      ],
+      "description": "Choose applicability, requirement, and the outcome on failure independently. If applicability does not hold, skip the requirement. If the requirement passes, advance to the following clause; otherwise take the selected outcome.",
+      "id": "dsl_df12565bd2e8077436e7bf1e",
+      "layout": {
+        "slots": {
+          "applies": "inline",
+          "outcome": "inline",
+          "requirement": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "args": [
+              {
+                "id": "dsl_df12565bd2e8077436e7bf1e_hole_applies_1",
+                "name": "applies",
+                "op": "slot",
+                "origin": {
+                  "end": 100,
+                  "modelHash": "63bd574cd89fd99b0c0390e986ded233fbdc47d13385a97c2df28f24650cf04a",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 69
+                }
+              },
+              {
+                "id": "dsl_df12565bd2e8077436e7bf1e_hole_requirement_2",
+                "name": "requirement",
+                "op": "slot",
+                "origin": {
+                  "end": 427,
+                  "modelHash": "0c46ebcf5e78425a2c4fcfac41ff0979d5f1ea3db5af4217b39dfc3c9d1637cc",
+                  "precision": "lowering",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 124
+                }
+              }
+            ],
+            "id": "guard_check_d3d708ac16280a0992e9",
+            "op": "and"
+          },
+          {
+            "id": "dsl_df12565bd2e8077436e7bf1e_hole_outcome_3",
+            "name": "outcome",
+            "op": "slot",
+            "origin": {
+              "end": 405,
+              "modelHash": "2092a504235a8e84f82646db550a995c1c966443a5b94d4ed26d918d4187fed6",
+              "precision": "lowering",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 342
+            }
+          },
+          {
+            "id": "dsl_df12565bd2e8077436e7bf1e_hole_next_4",
+            "name": "next",
+            "op": "slot",
+            "origin": {
+              "end": 638,
+              "modelHash": "dce61cf26f3c81858e9b81cb70fb9f35e2e91c58b60d5defd079fb80ce57c6aa",
+              "precision": "lowering",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 462
+            }
+          }
+        ],
+        "id": "dsl_df12565bd2e8077436e7bf1e_lowering",
+        "op": "if",
+        "origin": {
+          "end": 638,
+          "modelHash": "a89a29c0a3cf59c8151c314c0aa8c69a151a4f56381b4259123092cd9a40aaf9",
+          "precision": "lowering",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 65
+        }
+      },
+      "name": "PaymentConditional",
+      "slots": [
+        {
+          "context": [
+            "order",
+            "toState"
+          ],
+          "description": "Checked before any payment requirement.",
+          "editor": "definition",
+          "id": "dsl_df12565bd2e8077436e7bf1e_slot_applies",
+          "label": "Applicability",
+          "name": "applies"
+        },
+        {
+          "context": [
+            "order",
+            "toState"
+          ],
+          "description": "In this position a requirement signals when the payment obligation is unmet.",
+          "editor": "definition",
+          "id": "dsl_df12565bd2e8077436e7bf1e_slot_requirement",
+          "label": "Requirement",
+          "name": "requirement"
+        },
+        {
+          "context": [
+            "order",
+            "toState"
+          ],
+          "description": "Action when applicable and unmet.",
+          "editor": "definition",
+          "id": "dsl_df12565bd2e8077436e7bf1e_slot_outcome",
+          "label": "On failure",
+          "name": "outcome"
+        },
+        {
+          "context": [
+            "order",
+            "toState"
+          ],
+          "description": "Continue here if not applicable or if the obligation is satisfied.",
+          "editor": "definition",
+          "id": "dsl_df12565bd2e8077436e7bf1e_slot_next",
+          "label": "Following clause",
+          "name": "next"
+        }
+      ],
+      "syntax": "when {applies} require {requirement} otherwise {outcome}",
+      "title": "Conditional payment requirement"
+    },
+    {
+      "authoring": {
+        "category": "PaymentApplicability",
+        "contextBindings": {
+          "destination": "toState"
+        },
+        "slots": {},
+        "version": 1
+      },
+      "context": [
+        "toState"
+      ],
+      "description": "Compare the proposed destination with a member of OrderState, not PaymentState.",
+      "id": "dsl_b9142ca40295dec1cf5af0c1",
+      "layout": {
+        "slots": {
+          "state": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_b9142ca40295dec1cf5af0c1_hole_destination_1",
+            "name": "destination",
+            "op": "slot",
+            "origin": {
+              "end": 76,
+              "modelHash": "b41a3e9f67bce2724b7657a4232a57e99e58f3f8ebe122c575e5689255023655",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 69
+            }
+          },
+          {
+            "id": "dsl_b9142ca40295dec1cf5af0c1_hole_state_2",
+            "name": "state",
+            "op": "slot",
+            "origin": {
+              "end": 100,
+              "modelHash": "6cbf89adc7d068ecd831cc456a55a4ddb8f23597343c1b9a570d67f87b7736b7",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 81
+            }
+          }
+        ],
+        "id": "dsl_b9142ca40295dec1cf5af0c1_lowering",
+        "op": "eq",
+        "origin": {
+          "end": 100,
+          "modelHash": "63bd574cd89fd99b0c0390e986ded233fbdc47d13385a97c2df28f24650cf04a",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 69
+        }
+      },
+      "name": "DestinationIs",
+      "slots": [
+        {
+          "context": [
+            "toState"
+          ],
+          "description": "The proposed destination in the current transition.",
+          "editor": "read-only",
+          "enumType": "OrderState",
+          "id": "dsl_b9142ca40295dec1cf5af0c1_slot_destination",
+          "label": "Destination",
+          "name": "destination"
+        },
+        {
+          "choices": [
+            "Created",
+            "Draft",
+            "AddingItems",
+            "Cancelled",
+            "ArrangingPayment",
+            "PaymentAuthorized",
+            "PaymentSettled",
+            "PartiallyShipped",
+            "Shipped",
+            "PartiallyDelivered",
+            "Delivered",
+            "Modifying",
+            "ArrangingAdditionalPayment"
+          ],
+          "context": [
+            "toState"
+          ],
+          "description": "Destination to which the clause applies.",
+          "editor": "choice",
+          "enumType": "OrderState",
+          "id": "dsl_b9142ca40295dec1cf5af0c1_slot_state",
+          "label": "Order state",
+          "name": "state"
+        }
+      ],
+      "syntax": "destination is {state}",
+      "title": "Destination is"
+    },
+    {
+      "authoring": {
+        "category": "PaymentRequirement",
+        "contextBindings": {},
+        "slots": {
+          "prior": "PaymentTest",
+          "test": "PaymentTest"
+        },
+        "version": 1
+      },
+      "context": [
+        "order"
+      ],
+      "description": "Evaluate the prior check first. Evaluate coverage even if the prior check is false. Refuse on either failure. The source puts its negation inside the branch-local binding; the insertion form instead retains the entire existing requirement.",
+      "id": "dsl_09098814fdf2a73d7625a9f8",
+      "layout": {
+        "slots": {
+          "prior": "inline",
+          "test": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_09098814fdf2a73d7625a9f8_hole_prior_1",
+            "name": "prior",
+            "op": "slot",
+            "origin": {
+              "end": 207,
+              "modelHash": "007ac71d40aac557815e1a679c6dbf4162d87325b8a3d54f7097d9d278c326b0",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 155
+            }
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "id": "dsl_09098814fdf2a73d7625a9f8_hole_test_2",
+                    "name": "test",
+                    "op": "slot",
+                    "origin": {
+                      "end": 287,
+                      "modelHash": "0016374300cc338bbc8cd3b7cda56f5faa0965dc63d4649face911361ac96f5b",
+                      "precision": "syntax",
+                      "sourceId": "source_guard_efca37b24d2e",
+                      "start": 234
+                    }
+                  }
+                ],
+                "id": "guard_efca37b24d2e_enabled_result_1_1_0_0",
+                "op": "not",
+                "origin": {
+                  "end": 287,
+                  "modelHash": "3b4626063d22f28b2210b1dbc88a06e2408e991d3bb84c224b728791dff92dee",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 233
+                }
+              },
+              {
+                "args": [
+                  {
+                    "id": "guard_efca37b24d2e_enabled_result_1_1_0_1_0",
+                    "op": "get",
+                    "origin": {
+                      "end": 314,
+                      "modelHash": "a7371bcd0028d53bbd8980583b6bc084b19c821c8203d892a270642e013ff648",
+                      "precision": "syntax",
+                      "sourceId": "source_guard_efca37b24d2e",
+                      "start": 292
+                    },
+                    "path": "hasAnAuthorizedPayment"
+                  }
+                ],
+                "id": "guard_efca37b24d2e_enabled_result_1_1_0_1",
+                "op": "not",
+                "origin": {
+                  "end": 314,
+                  "modelHash": "cb1967fa4122cf1b60747a655ed11e1c9e36e9e939577d2d0e832d1599d41cd5",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 291
+                }
+              }
+            ],
+            "id": "guard_efca37b24d2e_enabled_result_1_1_0",
+            "op": "or",
+            "origin": {
+              "end": 314,
+              "modelHash": "8f588a69dde421386997b4f7d4a7ae76be3868c35411d847e19cfcdd85ee2bc5",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 233
+            }
+          }
+        ],
+        "id": "dsl_09098814fdf2a73d7625a9f8_lowering",
+        "name": "hasAnAuthorizedPayment",
+        "op": "let",
+        "origin": {
+          "end": 427,
+          "modelHash": "0c46ebcf5e78425a2c4fcfac41ff0979d5f1ea3db5af4217b39dfc3c9d1637cc",
+          "precision": "lowering",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 124
+        }
+      },
+      "name": "RequirementWithRecoveredPriorCheck",
+      "slots": [
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Primary payment calculation; always evaluated after the prior check returns.",
+          "editor": "definition",
+          "id": "dsl_09098814fdf2a73d7625a9f8_slot_test",
+          "label": "Payment test",
+          "name": "test"
+        },
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Boolean payment calculation evaluated once before the main check.",
+          "editor": "definition",
+          "id": "dsl_09098814fdf2a73d7625a9f8_slot_prior",
+          "label": "Prior check",
+          "name": "prior"
+        }
+      ],
+      "syntax": "{test} with prior check {prior}",
+      "title": "Payment requirement with prior check"
+    },
+    {
+      "authoring": {
+        "category": "PaymentTest",
+        "contextBindings": {
+          "order": "order"
+        },
+        "slots": {},
+        "version": 1
+      },
+      "context": [
+        "order"
+      ],
+      "description": "Use the named funds selection to decide whether the current order's payable total is covered.",
+      "id": "dsl_86f42c12964089f1511c8f3b",
+      "layout": {
+        "slots": {
+          "funds": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_86f42c12964089f1511c8f3b_hole_order_1",
+            "name": "order",
+            "op": "slot",
+            "origin": {
+              "end": 259,
+              "modelHash": "37badddb6d924b97a7a6b0b5850f5681f9cecd48c5ff180fb60c824032a317a4",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 254
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "dsl_86f42c12964089f1511c8f3b_hole_funds_2",
+                "name": "funds",
+                "op": "slot",
+                "origin": {
+                  "end": 286,
+                  "modelHash": "179fd0fdb422e2c0c8b5c2979d6850ae09fbf66defcc097bc0c9178485faeace",
+                  "precision": "syntax",
+                  "sourceId": "source_guard_efca37b24d2e",
+                  "start": 261
+                }
+              },
+              {
+                "args": [
+                  {
+                    "id": "selection_605d10693feaeaa62fe6ae9c3cd3",
+                    "op": "get",
+                    "path": "__input_8b77b532e83d5c583e"
+                  },
+                  {
+                    "id": "selection_8e9e84413478e33776a0d560ccd4",
+                    "op": "get",
+                    "path": "__input_89e51032876d3eccd4"
+                  }
+                ],
+                "id": "frame_e11edd6e16fdecc94eb2401ba6b9",
+                "name": "orderTotalIsCovered",
+                "op": "domainCall"
+              }
+            ],
+            "id": "frame_ecc839420aee50371c268f852fdd",
+            "name": "__input_89e51032876d3eccd4",
+            "op": "let"
+          }
+        ],
+        "id": "dsl_86f42c12964089f1511c8f3b_lowering",
+        "name": "__input_8b77b532e83d5c583e",
+        "op": "let",
+        "origin": {
+          "end": 287,
+          "modelHash": "0016374300cc338bbc8cd3b7cda56f5faa0965dc63d4649face911361ac96f5b",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 234
+        }
+      },
+      "name": "CoverageTest",
+      "slots": [
+        {
+          "context": [
+            "order"
+          ],
+          "description": "The order in the current policy evaluation.",
+          "editor": "read-only",
+          "id": "dsl_86f42c12964089f1511c8f3b_slot_order",
+          "label": "Order",
+          "name": "order"
+        },
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Choose an existing named payment-state selection.",
+          "editor": "definition",
+          "id": "dsl_86f42c12964089f1511c8f3b_slot_funds",
+          "label": "Funds selection",
+          "name": "funds",
+          "valueReference": {
+            "shape": "selection",
+            "typeName": "PaymentState"
+          }
+        }
+      ],
+      "syntax": "payable total covered using {funds}",
+      "title": "Cover the payable total"
+    },
+    {
+      "authoring": {
+        "category": "PaymentTest",
+        "contextBindings": {
+          "order": "order"
+        },
+        "slots": {},
+        "version": 1
+      },
+      "context": [
+        "order"
+      ],
+      "description": "Call the named authorization presence calculation for the current order.",
+      "id": "dsl_858ba25d8065f81985be9f5e",
+      "layout": {
+        "slots": {},
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_858ba25d8065f81985be9f5e_hole_order_1",
+            "name": "order",
+            "op": "slot"
+          }
+        ],
+        "id": "dsl_858ba25d8065f81985be9f5e_lowering",
+        "name": "hasAuthorizedPayment",
+        "op": "call",
+        "origin": {
+          "end": 207,
+          "modelHash": "007ac71d40aac557815e1a679c6dbf4162d87325b8a3d54f7097d9d278c326b0",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 155
+        }
+      },
+      "name": "AuthorizationPresenceTest",
+      "slots": [
+        {
+          "context": [
+            "order"
+          ],
+          "description": "The current order.",
+          "editor": "read-only",
+          "id": "dsl_858ba25d8065f81985be9f5e_slot_order",
+          "label": "Order",
+          "name": "order"
+        }
+      ],
+      "syntax": "an authorized payment is present",
+      "title": "Has an authorized payment"
+    },
+    {
+      "authoring": {
+        "category": "PaymentOutcome",
+        "contextBindings": {},
+        "slots": {},
+        "version": 1
+      },
+      "context": [],
+      "description": "Return the selected existing message key and exit the start handler. The same outcome form is used for authorization and settlement.",
+      "id": "dsl_94ab603ce9f42762a84012e6",
+      "layout": {
+        "slots": {
+          "message": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "guard_efca37b24d2e_enabled_result_1_1_1_0",
+            "op": "literal",
+            "origin": {
+              "end": 405,
+              "modelHash": "343e175f2a13a6cff369e0094789e1c6325a2f32e1fd19329546b07422116cb6",
+              "precision": "lowering",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 342
+            },
+            "value": "return"
+          },
+          {
+            "id": "dsl_94ab603ce9f42762a84012e6_hole_message_1",
+            "name": "message",
+            "op": "slot",
+            "origin": {
+              "end": 404,
+              "modelHash": "4150863d1833c14c35f33b657be83ea54a7eea1298ae293c97191c0487051a4c",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 349
+            }
+          }
+        ],
+        "fields": [
+          "kind",
+          "value"
+        ],
+        "id": "dsl_94ab603ce9f42762a84012e6_lowering",
+        "op": "record",
+        "origin": {
+          "end": 405,
+          "modelHash": "2092a504235a8e84f82646db550a995c1c966443a5b94d4ed26d918d4187fed6",
+          "precision": "lowering",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 342
+        }
+      },
+      "name": "RefusePaymentMove",
+      "slots": [
+        {
+          "choices": [
+            "message.cannot-transition-without-authorized-payments",
+            "message.cannot-transition-without-settled-payments"
+          ],
+          "context": [],
+          "description": "Existing payment refusal message key.",
+          "editor": "choice",
+          "id": "dsl_94ab603ce9f42762a84012e6_slot_message",
+          "label": "Refusal reason",
+          "name": "message"
+        }
+      ],
+      "syntax": "refuse with {message}",
+      "title": "Refuse the move"
+    },
+    {
+      "authoring": {
+        "category": "PaymentRequirement",
+        "contextBindings": {},
+        "slots": {
+          "test": "PaymentTest"
+        },
+        "version": 1
+      },
+      "context": [
+        "order"
+      ],
+      "description": "A requirement is unmet when its chosen payment test is false.",
+      "id": "dsl_58f6a0dd6b731273658036a3",
+      "layout": {
+        "slots": {
+          "test": "inline"
+        },
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "dsl_58f6a0dd6b731273658036a3_hole_test_1",
+            "name": "test",
+            "op": "slot",
+            "origin": {
+              "end": 536,
+              "modelHash": "ce41f5de519c227465481c22676cc5365645f2e22929e4d75734dc43c833a280",
+              "precision": "syntax",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 499
+            }
+          }
+        ],
+        "id": "dsl_58f6a0dd6b731273658036a3_lowering",
+        "op": "not",
+        "origin": {
+          "end": 536,
+          "modelHash": "dcf59146eefa3b1c6d69c705c24db5db40baf8fe6981f050938a4dbc12d57e9d",
+          "precision": "syntax",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 498
+        }
+      },
+      "name": "RequirePaymentTest",
+      "slots": [
+        {
+          "context": [
+            "order"
+          ],
+          "description": "Choose a Boolean payment calculation.",
+          "editor": "definition",
+          "id": "dsl_58f6a0dd6b731273658036a3_slot_test",
+          "label": "Payment test",
+          "name": "test"
+        }
+      ],
+      "syntax": "{test}",
+      "title": "Require a payment test"
+    },
+    {
+      "authoring": {
+        "category": "PaymentClause",
+        "contextBindings": {},
+        "slots": {},
+        "version": 1
+      },
+      "context": [],
+      "description": "Fall through to the retained cancellation and fulfillment checks. This does not update the order state.",
+      "id": "dsl_946a0bf6be8f409be42d033f",
+      "layout": {
+        "slots": {},
+        "version": 1
+      },
+      "lowering": {
+        "args": [
+          {
+            "id": "guard_efca37b24d2e_otherwise_0",
+            "op": "literal",
+            "origin": {
+              "end": 652,
+              "precision": "boundary",
+              "sourceId": "source_guard_efca37b24d2e",
+              "start": 0
+            },
+            "value": "continue"
+          }
+        ],
+        "fields": [
+          "kind"
+        ],
+        "id": "dsl_946a0bf6be8f409be42d033f_lowering",
+        "op": "record",
+        "origin": {
+          "end": 652,
+          "precision": "boundary",
+          "sourceId": "source_guard_efca37b24d2e",
+          "start": 0
+        }
+      },
+      "name": "ContinueOrderMove",
+      "slots": [],
+      "syntax": "continue to the next handler step",
+      "title": "Continue the start handler"
+    }
+  ],
+  "enumBindings": {
+    "guard_efca37b24d2e_enabled_result_1_0_0_0_1_0": "PaymentState",
+    "totalCoveredByPayments_body_0_2_1_0_0_0": "PaymentState",
+    "totalCoveredByPayments_body_1_1_0_2_0_0_1_2_1_0": "RefundState"
+  },
+  "imports": {
+    "catalogs": [
+      {
+        "id": "OrderMoveRefusals",
+        "members": [
+          {
+            "id": "message_e877ec9b30a9ad2456",
+            "symbol": "MissingAuthorizedPayments",
+            "text": "Cannot transition Order to the \"PaymentAuthorized\" state when the total is not covered by authorized Payments",
+            "wireValue": "message.cannot-transition-without-authorized-payments"
+          },
+          {
+            "id": "message_1b094aa50655582243",
+            "symbol": "MissingSettledPayments",
+            "text": "Cannot transition Order to the \"PaymentSettled\" state when the total is not covered by settled Payments",
+            "wireValue": "message.cannot-transition-without-settled-payments"
+          }
+        ],
+        "name": "Order move refusal messages",
+        "source": {
+          "end": 158,
+          "fileHash": "c7befe36a3ed2791053f04772803d43f363a25e140877513027e030b1d2eccab",
+          "path": "packages/core/src/i18n/messages/en.json",
+          "start": 1,
+          "symbol": "OrderMoveRefusals"
+        }
+      }
+    ],
+    "entryInputs": {
+      "AuthorizationFunds": {},
+      "DefaultFunds": {},
+      "SettlementFunds": {},
+      "guard_efca37b24d2e": {
+        "options": "OrderProcessOptions",
+        "order": "Order",
+        "toState": "OrderState"
+      },
+      "hasAuthorizedPayment": {
+        "order": "Order"
+      },
+      "orderTotalIsCovered": {
+        "order": "Order",
+        "state": "PaymentState|PaymentState[]"
+      },
+      "totalCoveredByPayments": {
+        "order": "Order",
+        "state": "PaymentState|PaymentState[]|undefined"
+      }
+    },
+    "operations": [],
+    "records": [
+      {
+        "coverage": "partial",
+        "fields": {
+          "checkPaymentsCoverTotal": "checkPaymentsCoverTotal"
+        },
+        "id": "import_e6421aa4d5e1538ef1",
+        "source": {
+          "end": 133,
+          "fileHash": "d6ad9310ff0c8bbfd0d2458ce6d6b0d91d9d8d60d7938a508e55888d6e71f3ef",
+          "path": "packages/core/src/config/order/default-order-process.ts",
+          "start": 51,
+          "symbol": "DefaultOrderProcessOptions"
+        },
+        "type": "OrderProcessOptions"
+      },
+      {
+        "coverage": "partial",
+        "fields": {
+          "payments": "payments",
+          "totalWithTax": "totalWithTax"
+        },
+        "id": "import_c5bb576c5023243e06",
+        "source": {
+          "end": 345,
+          "fileHash": "b360584302fb53423c1624bd4e3486f47a3123d779f726f213e0a182fcf4a744",
+          "path": "packages/core/src/entity/order/order.entity.ts",
+          "start": 43,
+          "symbol": "Order"
+        },
+        "type": "Order"
+      },
+      {
+        "coverage": "partial",
+        "fields": {
+          "amount": "amount",
+          "refunds": "refunds",
+          "state": "state"
+        },
+        "id": "import_2b8bc336d3398321e0",
+        "source": {
+          "end": 49,
+          "fileHash": "f0e7af91725198f0e57ddeef3f0009af0bec98c2b9b4140dca3b0bf3fa609213",
+          "path": "packages/core/src/entity/payment/payment.entity.ts",
+          "start": 20,
+          "symbol": "Payment"
+        },
+        "type": "Payment"
+      },
+      {
+        "coverage": "partial",
+        "fields": {
+          "state": "state",
+          "total": "total"
+        },
+        "id": "import_c56b7a73e9054aee63",
+        "source": {
+          "end": 78,
+          "fileHash": "2fb79ff0edddd550c295ab65bcd7d8998e0940ef3b4390650189815f3a1bb0a7",
+          "path": "packages/core/src/entity/refund/refund.entity.ts",
+          "start": 19,
+          "symbol": "Refund"
+        },
+        "type": "Refund"
+      }
+    ],
+    "version": 1
+  },
+  "name": "Recovered domain operations",
+  "operations": [
+    {
+      "body": {
+        "args": [
+          {
+            "id": "operation_c3e562fb80_summate_body_0_0",
+            "op": "get",
+            "origin": {
+              "end": 149,
+              "modelHash": "3dab036122a814e65c43c31d64fd7ca9af877184685f199cd3e226cf8972833a",
+              "precision": "syntax",
+              "sourceId": "source_c3e562fb80eb",
+              "start": 144
+            },
+            "path": "items"
+          },
+          {
+            "id": "operation_c3e562fb80_summate_body_2_1_1",
+            "op": "get",
+            "origin": {
+              "end": 189,
+              "modelHash": "7b73c865d345549fe7c4a8966f4ab18acec956b0b31855958e682d46661111b9",
+              "precision": "syntax",
+              "sourceId": "source_c3e562fb80eb",
+              "start": 185
+            },
+            "path": "prop"
+          }
+        ],
+        "id": "operation_c3e562fb80_summate_body",
+        "name": "SumNumericField",
+        "op": "domain",
+        "origin": {
+          "end": 216,
+          "modelHash": "75d71ec8d2b6b60de4a3976c82eef8047f30bc1113747cf9fe542023f3fddc99",
+          "precision": "syntax",
+          "sourceId": "source_c3e562fb80eb",
+          "start": 143
+        }
+      },
+      "id": "operation_c3e562fb80_summate",
+      "name": "operation_c3e562fb80_summate",
+      "params": [
+        "items",
+        "prop"
+      ],
+      "sourceId": "source_c3e562fb80eb"
+    }
+  ],
+  "types": {
+    "Order": {
+      "fieldIds": {
+        "payments": "field_7a77bd5e6caccdbbb7",
+        "totalWithTax": "field_157fe9b993ba57f449"
+      },
+      "fields": {
+        "payments": "Payment[]",
+        "totalWithTax": "number"
+      },
+      "id": "type_1a092fbf09e0e09cb3",
+      "kind": "record"
+    },
+    "OrderMoveContext": {
+      "fieldIds": {
+        "options": "field_7a1bf0c8ee983a68ce",
+        "order": "field_bda4f973f2ef599d27"
+      },
+      "fields": {
+        "options": "OrderProcessOptions",
+        "order": "Order"
+      },
+      "id": "type_23aac4b2c93b5ecd86",
+      "kind": "record"
+    },
+    "OrderProcessOptions": {
+      "fieldIds": {
+        "checkPaymentsCoverTotal": "field_a9c44f99958cce42b0"
+      },
+      "fields": {
+        "checkPaymentsCoverTotal": "boolean?"
+      },
+      "id": "type_f3a56d3dc29aaee487",
+      "kind": "record"
+    },
+    "OrderState": {
+      "extensible": true,
+      "id": "type_bc6d1675b62c2a828b",
+      "kind": "enum",
+      "source": {
+        "declaration": {
+          "end": 48,
+          "fileHash": "3689ff144ce79e8eaec88ef33ae717c8e6b58d3e80cc8ee6819c7146888be7ad",
+          "path": "packages/core/src/service/helpers/order-state-machine/order-state.ts",
+          "start": 42,
+          "symbol": "OrderState"
+        },
+        "extensions": [
+          {
+            "end": 11,
+            "fileHash": "3689ff144ce79e8eaec88ef33ae717c8e6b58d3e80cc8ee6819c7146888be7ad",
+            "path": "packages/core/src/service/helpers/order-state-machine/order-state.ts",
+            "start": 11,
+            "symbol": "CustomOrderStates"
+          },
+          {
+            "end": 21,
+            "fileHash": "3689ff144ce79e8eaec88ef33ae717c8e6b58d3e80cc8ee6819c7146888be7ad",
+            "path": "packages/core/src/service/helpers/order-state-machine/order-state.ts",
+            "start": 21,
+            "symbol": "OrderStates"
+          },
+          {
+            "end": 38,
+            "fileHash": "d6ad9310ff0c8bbfd0d2458ce6d6b0d91d9d8d60d7938a508e55888d6e71f3ef",
+            "path": "packages/core/src/config/order/default-order-process.ts",
+            "start": 28,
+            "symbol": "OrderStates"
+          }
+        ]
+      },
+      "values": [
+        "Created",
+        "Draft",
+        "AddingItems",
+        "Cancelled",
+        "ArrangingPayment",
+        "PaymentAuthorized",
+        "PaymentSettled",
+        "PartiallyShipped",
+        "Shipped",
+        "PartiallyDelivered",
+        "Delivered",
+        "Modifying",
+        "ArrangingAdditionalPayment"
+      ]
+    },
+    "Payment": {
+      "fieldIds": {
+        "amount": "field_cb6aa6a8dc9fdcdf27",
+        "refunds": "field_440a1cf6785f7eb8ad",
+        "state": "field_57060e5c353da38792"
+      },
+      "fields": {
+        "amount": "number",
+        "refunds": "Refund[]",
+        "state": "PaymentState"
+      },
+      "id": "type_be139038e566a6e1b5",
+      "kind": "record"
+    },
+    "PaymentSelection": {
+      "fieldIds": {
+        "mode": "field_6a15bba3f7dd2c74ff",
+        "values": "field_c3a41d1fc0c3af2900"
+      },
+      "fields": {
+        "mode": "PaymentSelectionMode",
+        "values": "PaymentState[]"
+      },
+      "id": "type_0309c7892488e1d2ad",
+      "kind": "record"
+    },
+    "PaymentSelectionMode": {
+      "id": "type_70c2715f38650fea63",
+      "kind": "enum",
+      "values": [
+        "include",
+        "exclude"
+      ]
+    },
+    "PaymentState": {
+      "extensible": true,
+      "id": "type_1d57f8ccdd9ed82d53",
+      "kind": "enum",
+      "source": {
+        "declaration": {
+          "end": 32,
+          "fileHash": "1faa2ade19f8003e4f3e3b8c73119d8ec2aeca979d0003daaa3f7866a9a0788c",
+          "path": "packages/core/src/service/helpers/payment-state-machine/payment-state.ts",
+          "start": 27,
+          "symbol": "PaymentState"
+        },
+        "extensions": [
+          {
+            "end": 11,
+            "fileHash": "1faa2ade19f8003e4f3e3b8c73119d8ec2aeca979d0003daaa3f7866a9a0788c",
+            "path": "packages/core/src/service/helpers/payment-state-machine/payment-state.ts",
+            "start": 11,
+            "symbol": "CustomPaymentStates"
+          },
+          {
+            "end": 19,
+            "fileHash": "1faa2ade19f8003e4f3e3b8c73119d8ec2aeca979d0003daaa3f7866a9a0788c",
+            "path": "packages/core/src/service/helpers/payment-state-machine/payment-state.ts",
+            "start": 19,
+            "symbol": "PaymentStates"
+          },
+          {
+            "end": 13,
+            "fileHash": "9e70cf16449e0eeec7027dabc232c6767b94afe459668be6331bd2883203c17f",
+            "path": "packages/core/src/config/payment/default-payment-process.ts",
+            "start": 9,
+            "symbol": "PaymentStates"
+          }
+        ]
+      },
+      "values": [
+        "Created",
+        "Error",
+        "Cancelled",
+        "Authorized",
+        "Settled",
+        "Declined"
+      ]
+    },
+    "Refund": {
+      "fieldIds": {
+        "state": "field_52043102444556f6d9",
+        "total": "field_e0dc7564904aec5571"
+      },
+      "fields": {
+        "state": "RefundState",
+        "total": "number"
+      },
+      "id": "type_26c72176bb620a6b26",
+      "kind": "record"
+    },
+    "RefundState": {
+      "extensible": true,
+      "id": "type_00e878518babe1904d",
+      "kind": "enum",
+      "source": {
+        "declaration": {
+          "end": 27,
+          "fileHash": "250f14155637178e106ce97b2494f3b2e86d7cc04c52eaae585b8be2d1fa2f3c",
+          "path": "packages/core/src/service/helpers/refund-state-machine/refund-state.ts",
+          "start": 27,
+          "symbol": "RefundState"
+        },
+        "extensions": [
+          {
+            "end": 11,
+            "fileHash": "250f14155637178e106ce97b2494f3b2e86d7cc04c52eaae585b8be2d1fa2f3c",
+            "path": "packages/core/src/service/helpers/refund-state-machine/refund-state.ts",
+            "start": 11,
+            "symbol": "CustomRefundStates"
+          },
+          {
+            "end": 19,
+            "fileHash": "250f14155637178e106ce97b2494f3b2e86d7cc04c52eaae585b8be2d1fa2f3c",
+            "path": "packages/core/src/service/helpers/refund-state-machine/refund-state.ts",
+            "start": 19,
+            "symbol": "RefundStates"
+          }
+        ]
+      },
+      "values": [
+        "Pending",
+        "Settled",
+        "Failed"
+      ]
+    }
+  },
+  "version": 1,
+  "workflowForms": [
+    {
+      "id": "lifecycle",
+      "kind": "state-machine",
+      "name": "lifecycle",
+      "syntax": "lifecycle {name} using {onTransitionStart}\n  states\n{states}\n  routes\n{transitions}"
+    },
+    {
+      "argumentBinding": "inherit-context",
+      "id": "beforeMove",
+      "kind": "transition-handler",
+      "name": "beforeMove",
+      "policySyntax": "check {policy}{arguments}",
+      "syntax": "before move {name}\n  inputs {inputs}\n  steps\n{steps}"
+    }
+  ]
+}

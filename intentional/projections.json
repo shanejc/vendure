@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "views": [
+    {
+      "kind": "form",
+      "target": "totalCoveredByPayments",
+      "title": "Net payment coverage"
+    },
+    {
+      "kind": "form",
+      "target": "orderTotalIsCovered",
+      "title": "Payable total is covered"
+    },
+    {
+      "kind": "state",
+      "target": "graph_8f054d6116ba",
+      "title": "Order lifecycle"
+    },
+    {
+      "kind": "table",
+      "target": "guard_efca37b24d2e",
+      "title": "Confirm payment coverage"
+    },
+    {
+      "kind": "form",
+      "target": "DefaultFunds",
+      "title": "Funds counted when no payment-state filter is supplied"
+    },
+    {
+      "kind": "form",
+      "target": "hasAuthorizedPayment",
+      "title": "Order has an authorized payment"
+    },
+    {
+      "kind": "form",
+      "target": "AuthorizationFunds",
+      "title": "Funds counted for authorization coverage"
+    },
+    {
+      "kind": "form",
+      "target": "SettlementFunds",
+      "title": "Funds counted for settlement coverage"
+    }
+  ],
+  "vocabulary": {
+    "terms": [
+      {
+        "description": "States and allowed transitions, with a shared transition-start handler.",
+        "label": "Order lifecycle",
+        "target": "graph_8f054d6116ba"
+      }
+    ],
+    "version": 1
+  }
+}
